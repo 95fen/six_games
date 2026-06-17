@@ -1,0 +1,12 @@
+范围,音频文件(多个用|分隔),音量
+home,素材/wav/背景音2舒缓.mp3|素材/wav/背景音乐1.mp3,0.46
+preface,素材/wav/背景音2舒缓.mp3|素材/wav/背景音乐1.mp3,0.46
+chapter:1,素材/wav/背景音2舒缓.mp3|素材/wav/背景音乐1.mp3,0.46
+chapter:2,素材/wav/背景音2舒缓.mp3|素材/wav/背景音乐1.mp3,0.46
+chapter:3,素材/wav/背景音追逐.mp3,0.5
+chapter:4,素材/wav/背景音追逐.mp3,0.5
+chapter:5,素材/wav/背景音乐战斗1.mp3|素材/wav/战斗背景2.mp3,0.52
+chapter:6,素材/wav/背景音乐战斗1.mp3|素材/wav/战斗背景2.mp3,0.52
+chapter:7,素材/wav/背景音乐战斗1.mp3|素材/wav/战斗背景2.mp3,0.52
+chapter:8,素材/wav/背景音舒缓3.mp3|素材/wav/背景音2舒缓.mp3,0.46
+chapter:9,素材/wav/背景音舒缓3.mp3|素材/wav/背景音2舒缓.mp3,0.46

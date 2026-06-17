@@ -1,0 +1,6 @@
+.DS_Store
+.idea/
+
+# Keep source materials local; GitHub Pages publishes the optimized copy in docs/.
+/素材/
+/影片素材/
