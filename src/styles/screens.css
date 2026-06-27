@@ -565,11 +565,14 @@
 }
 
 .frame-goal-tracker {
-  position: relative;
+  position: absolute;
+  right: 0;
+  top: 0;
   z-index: 2;
-  width: 100%;
+  width: min(26vw, 340px);
+  height: 100%;
   max-height: 100%;
-  align-self: stretch;
+  min-height: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   align-items: start;
@@ -623,16 +626,18 @@
 }
 
 .frame-goal-list {
+  position: relative;
   display: grid;
   align-content: start;
   gap: 0;
   min-width: 0;
+  height: 100%;
   min-height: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-  contain: content;
   overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: thin;
 }
 
@@ -711,6 +716,16 @@
   line-height: 1.35;
   white-space: normal;
   word-break: break-word;
+}
+
+.frame-goal-note-order {
+  margin-right: 4px;
+  color: #b42a1d;
+  font-weight: 900;
+}
+
+.frame-goal-note-body {
+  color: inherit;
 }
 
 .frame-goal-note:not(.is-visible) {
@@ -977,23 +992,28 @@
   position: relative;
   z-index: 1;
   width: min(96vw, 1320px);
+  height: 100%;
   min-height: 0;
   margin: clamp(4px, 0.8vh, 8px) auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(230px, 0.32fr);
-  align-items: stretch;
-  gap: clamp(12px, 1.6vw, 24px);
+  display: block;
+  --frame-goal-width: min(26vw, 340px);
+  --frame-goal-gap: clamp(12px, 1.6vw, 24px);
+  padding-right: calc(var(--frame-goal-width) + var(--frame-goal-gap));
+  box-sizing: border-box;
 }
 
 .level-frame-grid {
   position: relative;
   z-index: 1;
   width: 100%;
+  min-height: 0;
   margin: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, auto);
   gap: 5px 18px;
+  align-content: start;
+  align-self: start;
 }
 
 .level-frame-grid.frames-4,
@@ -2781,8 +2801,10 @@
 
   .level-frame-area {
     width: min(98vw, 900px);
+    display: grid;
     grid-template-columns: 1fr;
     gap: 8px;
+    padding-right: 0;
   }
 
   .level-frame-grid,
@@ -2793,12 +2815,18 @@
   }
 
   .frame-goal-tracker {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
     max-height: 30vh;
     gap: 6px;
     padding: 8px 10px;
   }
 
   .frame-goal-list {
+    height: auto;
     grid-template-columns: 1fr;
   }
 

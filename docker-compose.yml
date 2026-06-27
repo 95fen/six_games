@@ -1,0 +1,13 @@
+services:
+  six_game:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5077:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./src:/usr/share/nginx/html/src:ro
+      - ./配置表:/usr/share/nginx/html/配置表:ro
+      - ./素材/关卡/video:/usr/share/nginx/html/素材/关卡/video:ro
+    restart: unless-stopped

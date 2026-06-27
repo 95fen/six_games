@@ -1,0 +1,7 @@
+{
+  email admin@example.com
+}
+
+zuping-six-game.com {
+  reverse_proxy six_game:80
+}

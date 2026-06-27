@@ -725,7 +725,11 @@
 
         storyEngine.evaluateCurrentLevel();
         selectedEntityId = "";
-        rerender();
+        if (level.id === "3-2") {
+          showPageTip("本节无视频播放");
+        } else {
+          rerender();
+        }
       });
 
       resourceDock.addEventListener("dragover", allowDrop);
@@ -880,9 +884,11 @@
 
         mark.textContent = isComplete ? "✓" : String(index + 1);
         text.textContent = goalText;
-        note.textContent = noteText;
+        appendFrameGoalNoteContent(note, noteText);
         if (isFrameNoteVisible) {
           note.classList.add("is-visible");
+        } else {
+          note.classList.remove("is-visible");
         }
         connector.appendChild(connectorLine);
         connector.appendChild(connectorArrow);
@@ -927,6 +933,28 @@
 
     function normalizeFrameGoalText(title) {
       return String(title || "").trim();
+    }
+
+    function appendFrameGoalNoteContent(note, noteText) {
+      var match = String(noteText || "").match(/^(\[[^\]]+\])\s*(.*)$/);
+      var orderText;
+      var bodyText;
+      var order;
+      var body;
+
+      if (!match) {
+        note.textContent = noteText;
+        return;
+      }
+
+      orderText = match[1];
+      bodyText = match[2] || "";
+      order = createEl("span", "frame-goal-note-order");
+      body = createEl("span", "frame-goal-note-body");
+      order.textContent = orderText;
+      body.textContent = bodyText;
+      note.appendChild(order);
+      note.appendChild(body);
     }
 
     function isFrameGoalComplete(level, frame, frameIndex) {
